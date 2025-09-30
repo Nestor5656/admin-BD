@@ -1,0 +1,19 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Tipo extends Model
+{
+    protected $table = 'tipos';
+    protected $fillable = [
+        'nombre'
+    ];
+
+    //relaciones
+    public function categorias()
+    {
+        return $this->hasMany(Categoria::class, 'tipo_id');
+    }
+}
